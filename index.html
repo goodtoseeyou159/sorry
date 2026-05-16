@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>I'm Sorry 💔</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+height:100vh;
+overflow:hidden;
+background:linear-gradient(135deg,#ffd6e7,#ffeef5);
+position:relative;
+}
+
+/* Floating Hearts */
+
+.floating-hearts{
+position:fixed;
+width:100%;
+height:100%;
+pointer-events:none;
+overflow:hidden;
+z-index:1;
+}
+
+.floating-hearts span{
+position:absolute;
+bottom:-50px;
+font-size:20px;
+animation:floatHearts linear infinite;
+opacity:0.7;
+}
+
+@keyframes floatHearts{
+0%{
+transform:translateY(0) rotate(0deg);
+opacity:0;
+}
+20%{
+opacity:0.8;
+}
+100%{
+transform:translateY(-120vh) rotate(360deg);
+opacity:0;
+}
+}
+
+/* Container */
+
+.container{
+width:100%;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+position:relative;
+z-index:2;
+padding:20px;
+}
+
+/* Slides */
+
+.slide{
+position:absolute;
+width:100%;
+display:flex;
+justify-content:center;
+align-items:center;
+opacity:0;
+pointer-events:none;
+transform:translateX(100%);
+transition:0.8s ease;
+}
+
+.slide.active{
+opacity:1;
+pointer-events:auto;
+transform:translateX(0);
+}
+
+/* Card */
+
+.card{
+width:min(92%,420px);
+background:rgba(255,255,255,0.92);
+backdrop-filter:blur(10px);
+padding:28px 22px;
+border-radius:30px;
+box-shadow:0 12px 35px rgba(0,0,0,0.12);
+text-align:center;
+position:relative;
+overflow:hidden;
+animation:cardFloat 3s ease-in-out infinite;
+}
+
+.card::before{
+content:'';
+position:absolute;
+width:160px;
+height:160px;
+background:#ffd6e7;
+border-radius:50%;
+top:-80px;
+right:-80px;
+opacity:0.5;
+}
+
+@keyframes cardFloat{
+0%,100%{
+transform:translateY(0);
+}
+50%{
+transform:translateY(-5px);
+}
+}
+
+/* Sorry Image */
+
+.sorry-wrap{
+display:flex;
+justify-content:center;
+align-items:center;
+margin-bottom:18px;
+position:relative;
+}
+
+.sorry-wrap::before{
+content:'';
+position:absolute;
+width:150px;
+height:150px;
+background:#ffd6e7;
+border-radius:50%;
+filter:blur(18px);
+opacity:0.7;
+}
+
+.sorry-img{
+width:145px;
+height:145px;
+object-fit:contain;
+position:relative;
+z-index:2;
+animation:sorryFloat 3s ease-in-out infinite;
+filter:drop-shadow(0 10px 18px rgba(255,79,129,0.25));
+}
+
+@keyframes sorryFloat{
+0%,100%{
+transform:translateY(0px);
+}
+50%{
+transform:translateY(-8px);
+}
+}
+
+/* Typography */
+
+h1{
+font-size:2rem;
+color:#ff4f81;
+margin-bottom:14px;
+}
+
+h2{
+font-size:1.6rem;
+color:#ff4f81;
+margin-bottom:14px;
+}
+
+p{
+font-size:0.97rem;
+line-height:1.7;
+color:#555;
+margin-bottom:18px;
+}
+
+/* Buttons */
+
+button{
+border:none;
+padding:12px 24px;
+border-radius:999px;
+background:#ff4f81;
+color:white;
+font-size:1rem;
+font-weight:600;
+cursor:pointer;
+transition:0.3s;
+box-shadow:0 8px 18px rgba(255,79,129,0.25);
+}
+
+button:hover{
+transform:scale(1.05);
+}
+
+.yes-no{
+display:flex;
+justify-content:center;
+gap:14px;
+margin-top:18px;
+}
+
+.no-btn{
+background:#999;
+position:relative;
+}
+
+/* Gallery */
+
+.gallery{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:10px;
+margin-top:10px;
+}
+
+.gallery img{
+width:100%;
+height:130px;
+object-fit:cover;
+border-radius:18px;
+}
+
+/* Music Button */
+
+.music-btn{
+position:fixed;
+top:20px;
+right:20px;
+width:55px;
+height:55px;
+border-radius:50%;
+background:white;
+display:flex;
+justify-content:center;
+align-items:center;
+font-size:1.4rem;
+cursor:pointer;
+box-shadow:0 5px 18px rgba(0,0,0,0.12);
+z-index:100;
+}
+
+/* Final Heart */
+
+.final-heart{
+font-size:5rem;
+animation:pulse 1.5s infinite;
+margin-bottom:10px;
+}
+
+@keyframes pulse{
+0%,100%{
+transform:scale(1);
+}
+50%{
+transform:scale(1.15);
+}
+}
+
+/* Tap Text */
+
+.tap-text{
+font-size:0.82rem;
+color:#999;
+margin-top:-5px;
+animation:fadeText 2s infinite;
+}
+
+@keyframes fadeText{
+0%,100%{
+opacity:0.4;
+}
+50%{
+opacity:1;
+}
+}
+
+/* Mobile */
+
+@media(max-width:500px){
+
+.card{
+padding:24px 18px;
+}
+
+h1{
+font-size:1.7rem;
+}
+
+h2{
+font-size:1.4rem;
+}
+
+p{
+font-size:0.92rem;
+}
+
+.gallery img{
+height:110px;
+}
+
+.sorry-img{
+width:125px;
+height:125px;
+}
+
+}
+
+</style>
+</head>
+<body>
+
+<!-- Floating Hearts -->
+<div class="floating-hearts" id="hearts"></div>
+
+<!-- Music Button -->
+<div class="music-btn" onclick="toggleMusic()">🎵</div>
+
+<div class="container">
+
+<!-- Slide 1 -->
+
+<div class="slide active">
+
+<div class="card">
+
+<div class="sorry-wrap">
+<img class="sorry-img" src="sorry.png">
+</div>
+
+<h1>I'm Really Sorry...</h1>
+
+<p>
+I know I hurt you and I hate the fact that I made you upset.
+You deserve softness, patience and love — not sadness.
+</p>
+
+<p class="tap-text">
+Tap anywhere for music 🎵
+</p>
+
+<button onclick="nextSlide()">Next 💌</button>
+
+</div>
+
+</div>
+
+<!-- Slide 2 -->
+
+<div class="slide">
+
+<div class="card">
+
+<div class="sorry-wrap">
+<img class="sorry-img" src="sor.jpeg">
+</div>
+
+<h2>Please Read This 🥺</h2>
+
+<p>
+No matter how much we fight,
+I never want to lose you.
+You mean more to me than my ego,
+my anger or my mistakes.
+</p>
+
+<button onclick="nextSlide()">Continue 🌸</button>
+
+</div>
+
+</div>
+
+<!-- Slide 3 -->
+
+<div class="slide">
+
+<div class="card">
+
+<h2>Hey Cutie ✨</h2>
+
+<p>
+Every moment with you is precious to me.
+I don't want one mistake to ruin all the beautiful things we have.
+I never intended to hurt you, and I'm truly sorry for the pain I've caused.
+I always want to be the reason behind your smile, not your tears.
+I always wish to see smile on your face, not sadness in your eyes.
+</p>
+
+<div class="gallery">
+
+<img src="k4.jpg">
+
+<img src="k5.jpg">
+
+<img src="k6.jpg">
+
+<img src="k7.jpg">
+
+</div>
+
+<button style="margin-top:18px;" onclick="nextSlide()">
+One Last Thing ❤️
+</button>
+
+</div>
+
+</div>
+
+<!-- Slide 4 -->
+
+<div class="slide">
+
+<div class="card">
+
+<div class="final-heart">💖</div>
+
+<h2>Can You Forgive Me?</h2>
+
+<p>
+I promise to do better,
+understand you better,
+and love you better.
+
+You are genuinely important to me.
+</p>
+
+<div class="yes-no">
+
+<button onclick="forgive()">
+Yes 💕
+</button>
+
+<button class="no-btn" onmouseover="moveButton(this)">
+No 😭
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- Slide 5 -->
+
+<div class="slide" id="forgiveSlide">
+
+<div class="card">
+
+<div class="sorry-wrap">
+<img class="sorry-img" src="sorry.png">
+</div>
+
+<h2>Thank You 🥹</h2>
+
+<p>
+Thank you for staying.
+Thank you for listening.
+And thank you for existing in my life.
+
+I love you endlessly ❤️
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- Music -->
+
+<audio id="music" loop>
+<source src="loveisgone.mp3" type="audio/mp3">
+</audio>
+
+<script>
+
+/* Slides */
+
+const slides=document.querySelectorAll('.slide');
+let current=0;
+
+function nextSlide(){
+
+slides[current].classList.remove('active');
+
+current++;
+
+slides[current].classList.add('active');
+
+}
+
+/* Forgive */
+
+function forgive(){
+
+slides[current].classList.remove('active');
+
+document.getElementById('forgiveSlide').classList.add('active');
+
+}
+
+/* No Button */
+
+function moveButton(btn){
+
+const x=Math.random()*250-120;
+const y=Math.random()*150-70;
+
+btn.style.transform=`translate(${x}px,${y}px)`;
+
+}
+
+/* Floating Hearts */
+
+const hearts=document.getElementById('hearts');
+
+setInterval(()=>{
+
+const heart=document.createElement('span');
+
+heart.innerHTML='💖';
+
+heart.style.left=Math.random()*100+'vw';
+
+heart.style.fontSize=(Math.random()*20+16)+'px';
+
+heart.style.animationDuration=(Math.random()*5+5)+'s';
+
+hearts.appendChild(heart);
+
+setTimeout(()=>{
+
+heart.remove();
+
+},10000);
+
+},400);
+
+/* Music */
+
+const music=document.getElementById('music');
+
+let playing=false;
+
+function toggleMusic(){
+
+if(!playing){
+
+music.play();
+
+playing=true;
+
+}else{
+
+music.pause();
+
+playing=false;
+
+}
+
+}
+
+/* Auto Play on First Tap */
+
+document.body.addEventListener('click',()=>{
+
+music.play();
+
+playing=true;
+
+},{once:true});
+
+</script>
+
+</body>
+</html>
